@@ -40,6 +40,11 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-table-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/contribution-table-light.svg">
+    <img alt="Public GitHub contribution table calendar for tanay-cse" src="assets/contribution-table-dark.svg" width="100%">
+  </picture>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/github-contribution-snake-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/github-contribution-snake-light.svg">
     <img alt="Animated pixel-art GitHub contribution graph generated from public tanay-cse activity" src="assets/github-contribution-snake-dark.svg" width="100%">
