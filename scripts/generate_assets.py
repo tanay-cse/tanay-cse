@@ -999,6 +999,588 @@ def write_activity_fallback_svgs() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Unified Animated SVG Modules (Pure CSS @keyframes, Zero <script>, GFM-safe)
+# ---------------------------------------------------------------------------
+SVG_FONT = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
+
+
+def _svg_brackets(w: int, h: int, color: str = "#00E5A0", size: int = 12) -> str:
+    return (
+        f'<path d="M 8 {8+size} V 8 H {8+size} '
+        f'M {w-8-size} 8 H {w-8} V {8+size} '
+        f'M 8 {h-8-size} V {h-8} H {8+size} '
+        f'M {w-8-size} {h-8} H {w-8} V {h-8-size}" '
+        f'fill="none" stroke="{color}" stroke-width="2" shape-rendering="crispEdges"/>'
+    )
+
+
+def _svg_frame_bg(w: int, h: int, title: str, accent: str = "#00E5A0") -> str:
+    return f"""
+  <rect x="0" y="0" width="{w}" height="{h}" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="{w-16}" height="{h-16}" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="10" y="10" width="{w-20}" height="28" fill="#1E293B" shape-rendering="crispEdges"/>
+  <line x1="10" y1="38" x2="{w-10}" y2="38" stroke="#334155" stroke-width="1"/>
+  <rect x="20" y="20" width="8" height="8" fill="{accent}" class="pulse" shape-rendering="crispEdges"/>
+  <rect x="33" y="20" width="8" height="8" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="46" y="20" width="8" height="8" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <text x="64" y="28" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="12" font-weight="700" letter-spacing="1.4">{title}</text>
+  <line x1="10" y1="9" x2="{w-10}" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="180" y2="9" stroke="{accent}" stroke-width="2" class="rail-sweep"/>
+  {_svg_brackets(w, h, accent, 12)}"""
+
+
+def _svg_chip_row(items: Sequence[str], x: int, y: int, max_x: int, fg: str, bg: str, border: str) -> str:
+    """Render compact monospace pill chips wrapping cleanly within [x, max_x]."""
+    out: List[str] = []
+    cx, cy = x, y
+    h = 22
+    pad_x = 9
+    for label in items:
+        w = int(round(len(label) * 7.1 + pad_x * 2))
+        if cx + w > max_x and cx > x:
+            cx = x
+            cy += h + 7
+        out.append(
+            f'<rect x="{cx}" y="{cy}" width="{w}" height="{h}" fill="{bg}" stroke="{border}" stroke-width="1" shape-rendering="crispEdges"/>'
+            f'<text x="{cx + w/2:.1f}" y="{cy + 15}" text-anchor="middle" fill="{fg}" font-family="{SVG_FONT}" font-size="11" font-weight="600">{label}</text>'
+        )
+        cx += w + 7
+    return "\n  ".join(out)
+
+
+def write_terminal_typing_svg() -> None:
+    """1000x74 animated typing/cycling status readout inspired by GitSkins."""
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 74" width="1000" height="74" role="img" aria-label="Animated terminal readout for Tanay Bewtra, AI Engineer on Guard">
+  <defs>
+    <style>
+      .cursor {{ animation: blink 1s steps(1, end) infinite; }}
+      .line1 {{ animation: show1 12s steps(1, end) infinite; }}
+      .line2 {{ animation: show2 12s steps(1, end) infinite; }}
+      .line3 {{ animation: show3 12s steps(1, end) infinite; }}
+      .scan {{ animation: sweep 4.5s linear infinite; }}
+      @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+      @keyframes show1 {{ 0%, 33% {{ opacity: 1; }} 33.1%, 100% {{ opacity: 0; }} }}
+      @keyframes show2 {{ 0%, 33% {{ opacity: 0; }} 33.1%, 66% {{ opacity: 1; }} 66.1%, 100% {{ opacity: 0; }} }}
+      @keyframes show3 {{ 0%, 66% {{ opacity: 0; }} 66.1%, 100% {{ opacity: 1; }} }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(840px); }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .cursor, .line1, .line2, .line3, .scan {{ animation: none; }}
+        .line2, .line3 {{ opacity: 0; }}
+        .line1 {{ opacity: 1; }}
+      }}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="74" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="984" height="58" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <line x1="10" y1="9" x2="990" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="150" y2="9" stroke="#00E5A0" stroke-width="2" class="scan"/>
+  {_svg_brackets(1000, 74, "#00E5A0", 10)}
+
+  <rect x="24" y="29" width="10" height="16" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <text x="44" y="42" fill="#00E5A0" font-family="{SVG_FONT}" font-size="14" font-weight="700">&gt;</text>
+
+  <g class="line1">
+    <text x="62" y="42" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="14" font-weight="700" letter-spacing="0.6">INITIALIZING STATION 01 // TANAY BEWTRA — AI ENGINEER ON GUARD</text>
+    <rect x="606" y="29" width="10" height="16" fill="#00E5A0" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+  <g class="line2">
+    <text x="62" y="42" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="14" font-weight="700" letter-spacing="0.6">FOCUS: ARTIFICIAL INTELLIGENCE · APPLIED ML · SOFTWARE ENGINEERING</text>
+    <rect x="668" y="29" width="10" height="16" fill="#14B8A6" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+  <g class="line3">
+    <text x="62" y="42" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="14" font-weight="700" letter-spacing="0.6">STATUS: B.E. CSE @ THAPAR (CLASS OF 2028) // OPEN TO INTERNSHIPS</text>
+    <rect x="660" y="29" width="10" height="16" fill="#FFB454" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+
+  <rect x="862" y="25" width="114" height="24" fill="#0F172A" stroke="#00E5A0" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="919" y="41" text-anchor="middle" fill="#00E5A0" font-family="{SVG_FONT}" font-size="11" font-weight="700">SYS: ACTIVE</text>
+</svg>
+"""
+    (ASSETS_DIR / "terminal-typing.svg").write_text(svg, encoding="utf-8")
+
+
+def write_philosophy_diagram_svg() -> None:
+    """1000x218 animated engineering philosophy pipeline diagram."""
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 218" width="1000" height="218" role="img" aria-label="Engineering philosophy: Understand, Experiment, Validate, Engineer">
+  <defs>
+    <style>
+      .pulse {{ animation: pulse 2.4s ease-in-out infinite; }}
+      .flow {{ stroke-dasharray: 8 10; animation: flow 1.8s linear infinite; }}
+      .node-glow {{ animation: nglow 4s ease-in-out infinite; }}
+      .d1 {{ animation-delay: 0s; }}
+      .d2 {{ animation-delay: 1s; }}
+      .d3 {{ animation-delay: 2s; }}
+      .d4 {{ animation-delay: 3s; }}
+      .rail-sweep {{ animation: sweep 5s linear infinite; }}
+      @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.45; }} }}
+      @keyframes flow {{ from {{ stroke-dashoffset: 36; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes nglow {{ 0%, 100% {{ stroke: #334155; }} 25% {{ stroke: #00E5A0; }} 50% {{ stroke: #14B8A6; }} }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(800px); }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .pulse, .flow, .node-glow, .rail-sweep {{ animation: none; }}
+      }}
+    </style>
+  </defs>
+  {_svg_frame_bg(1000, 218, "STATION PROTOCOL // ENGINEERING PHILOSOPHY", "#00E5A0")}
+
+  <!-- Statement -->
+  <text x="28" y="64" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="12.5">I build intelligent software by combining machine learning research, reliable engineering and curiosity</text>
+  <text x="28" y="82" fill="#8B949E" font-family="{SVG_FONT}" font-size="12.5">about how systems work — understanding fundamentals, experimenting systematically and building for constraints.</text>
+
+  <!-- Connecting circuit rails -->
+  <line x1="214" y1="145" x2="270" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="214" y1="145" x2="270" y2="145" stroke="#00E5A0" stroke-width="2" class="flow"/>
+  <polygon points="268,139 278,145 268,151" fill="#00E5A0"/>
+
+  <line x1="464" y1="145" x2="520" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="464" y1="145" x2="520" y2="145" stroke="#14B8A6" stroke-width="2" class="flow"/>
+  <polygon points="518,139 528,145 518,151" fill="#14B8A6"/>
+
+  <line x1="714" y1="145" x2="770" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="714" y1="145" x2="770" y2="145" stroke="#FFB454" stroke-width="2" class="flow"/>
+  <polygon points="768,139 778,145 768,151" fill="#FFB454"/>
+
+  <!-- Node 01: UNDERSTAND -->
+  <g>
+    <rect x="28" y="106" width="186" height="78" fill="#0F172A" stroke="#00E5A0" stroke-width="2" class="node-glow d1" shape-rendering="crispEdges"/>
+    <rect x="30" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="38" y="114" width="8" height="8" fill="#00E5A0" class="pulse d1" shape-rendering="crispEdges"/>
+    <text x="54" y="122" fill="#00E5A0" font-family="{SVG_FONT}" font-size="10.5" font-weight="700">STAGE 01</text>
+    <text x="121" y="151" text-anchor="middle" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="15" font-weight="700" letter-spacing="1">UNDERSTAND</text>
+    <text x="121" y="170" text-anchor="middle" fill="#8B949E" font-family="{SVG_FONT}" font-size="11">first principles</text>
+  </g>
+
+  <!-- Node 02: EXPERIMENT -->
+  <g>
+    <rect x="278" y="106" width="186" height="78" fill="#0F172A" stroke="#14B8A6" stroke-width="2" class="node-glow d2" shape-rendering="crispEdges"/>
+    <rect x="280" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="288" y="114" width="8" height="8" fill="#14B8A6" class="pulse d2" shape-rendering="crispEdges"/>
+    <text x="304" y="122" fill="#14B8A6" font-family="{SVG_FONT}" font-size="10.5" font-weight="700">STAGE 02</text>
+    <text x="371" y="151" text-anchor="middle" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="15" font-weight="700" letter-spacing="1">EXPERIMENT</text>
+    <text x="371" y="170" text-anchor="middle" fill="#8B949E" font-family="{SVG_FONT}" font-size="11">controlled runs</text>
+  </g>
+
+  <!-- Node 03: VALIDATE -->
+  <g>
+    <rect x="528" y="106" width="186" height="78" fill="#0F172A" stroke="#FFB454" stroke-width="2" class="node-glow d3" shape-rendering="crispEdges"/>
+    <rect x="530" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="538" y="114" width="8" height="8" fill="#FFB454" class="pulse d3" shape-rendering="crispEdges"/>
+    <text x="554" y="122" fill="#FFB454" font-family="{SVG_FONT}" font-size="10.5" font-weight="700">STAGE 03</text>
+    <text x="621" y="151" text-anchor="middle" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="15" font-weight="700" letter-spacing="1">VALIDATE</text>
+    <text x="621" y="170" text-anchor="middle" fill="#8B949E" font-family="{SVG_FONT}" font-size="11">sealed testing</text>
+  </g>
+
+  <!-- Node 04: ENGINEER -->
+  <g>
+    <rect x="778" y="106" width="186" height="78" fill="#0F172A" stroke="#00E5A0" stroke-width="2" class="node-glow d4" shape-rendering="crispEdges"/>
+    <rect x="780" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="788" y="114" width="8" height="8" fill="#00E5A0" class="pulse d4" shape-rendering="crispEdges"/>
+    <text x="804" y="122" fill="#00E5A0" font-family="{SVG_FONT}" font-size="10.5" font-weight="700">STAGE 04</text>
+    <text x="871" y="151" text-anchor="middle" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="15" font-weight="700" letter-spacing="1">ENGINEER</text>
+    <text x="871" y="170" text-anchor="middle" fill="#8B949E" font-family="{SVG_FONT}" font-size="11">reliable systems</text>
+  </g>
+</svg>
+"""
+    (ASSETS_DIR / "philosophy-diagram.svg").write_text(svg, encoding="utf-8")
+
+
+def write_projects_tree_svg() -> None:
+    """1000x576 animated Featured Projects Tree Diagram."""
+    projects = [
+        (
+            "01",
+            "PUNJABI CONVERSATIONAL AI",
+            "NLP RESEARCH / ML",
+            "#00E5A0",
+            "450 utterances (150 groups) across 3 linguistic representations; 6 ML classifiers",
+            "+ pure-NumPy scratch DNN, controlled experiments, sealed group-aware eval &amp; pytest.",
+            ["Python", "NumPy", "Scikit-learn", "Jupyter", "pytest"],
+            # Mini inline pixel icon (NLP tokens -> NN)
+            lambda ix, iy: (
+                f'<rect x="{ix}" y="{iy}" width="38" height="38" fill="#0B1120" stroke="#334155" stroke-width="1"/>'
+                f'<rect x="{ix+5}" y="{iy+7}" width="10" height="4" fill="#FFB454"/>'
+                f'<rect x="{ix+5}" y="{iy+16}" width="12" height="4" fill="#00E5A0"/>'
+                f'<rect x="{ix+5}" y="{iy+25}" width="9" height="4" fill="#14B8A6"/>'
+                f'<line x1="{ix+17}" y1="{iy+9}" x2="{ix+24}" y2="{iy+13}" stroke="#059669" stroke-width="1"/>'
+                f'<line x1="{ix+17}" y1="{iy+18}" x2="{ix+24}" y2="{iy+13}" stroke="#059669" stroke-width="1"/>'
+                f'<line x1="{ix+17}" y1="{iy+18}" x2="{ix+24}" y2="{iy+24}" stroke="#059669" stroke-width="1"/>'
+                f'<line x1="{ix+17}" y1="{iy+27}" x2="{ix+24}" y2="{iy+24}" stroke="#059669" stroke-width="1"/>'
+                f'<rect x="{ix+23}" y="{iy+11}" width="5" height="5" fill="#14B8A6"/>'
+                f'<rect x="{ix+23}" y="{iy+22}" width="5" height="5" fill="#00E5A0"/>'
+                f'<rect x="{ix+30}" y="{iy+16}" width="5" height="5" fill="#FFB454"/>'
+            ),
+        ),
+        (
+            "02",
+            "ARENAHUB",
+            "FULL-STACK SWE",
+            "#14B8A6",
+            "Gaming lounge &amp; esports platform: reservations, dynamic pricing, waitlists,",
+            "tournament brackets, ELO rankings, QR check-ins &amp; layered RBAC architecture.",
+            ["Java", "Spring Boot", "Spring Security", "MySQL", "Flyway", "Thymeleaf"],
+            # Mini inline pixel icon (server + bracket)
+            lambda ix, iy: (
+                f'<rect x="{ix}" y="{iy}" width="38" height="38" fill="#0B1120" stroke="#334155" stroke-width="1"/>'
+                f'<rect x="{ix+5}" y="{iy+6}" width="9" height="26" fill="#1E293B" stroke="#475569" stroke-width="1"/>'
+                f'<rect x="{ix+10}" y="{iy+10}" width="2" height="2" fill="#00E5A0"/>'
+                f'<rect x="{ix+10}" y="{iy+18}" width="2" height="2" fill="#FFB454"/>'
+                f'<rect x="{ix+10}" y="{iy+26}" width="2" height="2" fill="#00E5A0"/>'
+                f'<path d="M {ix+18} {iy+11} H {ix+23} V {iy+21} H {ix+28} M {ix+18} {iy+21} H {ix+23} M {ix+18} {iy+27} H {ix+23} V {iy+21}" fill="none" stroke="#14B8A6" stroke-width="2"/>'
+                f'<rect x="{ix+28}" y="{iy+18}" width="6" height="6" fill="#FFB454"/>'
+            ),
+        ),
+        (
+            "03",
+            "AI RESUME ANALYSER",
+            "APPLIED AI / GENAI",
+            "#FFB454",
+            "Automated PDF resume parsing &amp; job-description alignment with semantic similarity,",
+            "keyword/skills gap analysis, Google Gemini API insights &amp; downloadable reports.",
+            ["Python", "Streamlit", "Google Gemini API", "Sentence Transformers"],
+            # Mini inline pixel icon (doc scanner)
+            lambda ix, iy: (
+                f'<rect x="{ix}" y="{iy}" width="38" height="38" fill="#0B1120" stroke="#334155" stroke-width="1"/>'
+                f'<rect x="{ix+6}" y="{iy+6}" width="16" height="26" fill="#E6EDF3"/>'
+                f'<line x1="{ix+9}" y1="{iy+11}" x2="{ix+19}" y2="{iy+11}" stroke="#334155" stroke-width="2"/>'
+                f'<line x1="{ix+9}" y1="{iy+17}" x2="{ix+19}" y2="{iy+17}" stroke="#334155" stroke-width="2"/>'
+                f'<line x1="{ix+9}" y1="{iy+25}" x2="{ix+17}" y2="{iy+25}" stroke="#334155" stroke-width="2"/>'
+                f'<line x1="{ix+4}" y1="{iy+21}" x2="{ix+26}" y2="{iy+21}" stroke="#00E5A0" stroke-width="2"/>'
+                f'<rect x="{ix+26}" y="{iy+13}" width="8" height="12" fill="#1E293B" stroke="#00E5A0" stroke-width="1"/>'
+                f'<rect x="{ix+28}" y="{iy+17}" width="4" height="4" fill="#FFB454"/>'
+            ),
+        ),
+        (
+            "04",
+            "SMARTWALLET",
+            "FINTECH / COLLABORATIVE",
+            "#00E5A0",
+            "Collaborative fintech monorepo (NestJS backend + Expo/React Native mobile app)",
+            "covering card vault, payments &amp; budgeting. TypeScript/NestJS/React Native exposure.",
+            ["TypeScript", "NestJS", "React Native"],
+            # Mini inline pixel icon (wallet + bars)
+            lambda ix, iy: (
+                f'<rect x="{ix}" y="{iy}" width="38" height="38" fill="#0B1120" stroke="#334155" stroke-width="1"/>'
+                f'<rect x="{ix+7}" y="{iy+8}" width="18" height="8" fill="#0F766E" stroke="#00E5A0" stroke-width="1"/>'
+                f'<rect x="{ix+5}" y="{iy+13}" width="21" height="17" fill="#1E293B" stroke="#475569" stroke-width="1"/>'
+                f'<rect x="{ix+20}" y="{iy+19}" width="6" height="5" fill="#FFB454"/>'
+                f'<rect x="{ix+29}" y="{iy+22}" width="2" height="8" fill="#14B8A6"/>'
+                f'<rect x="{ix+32}" y="{iy+16}" width="2" height="14" fill="#00E5A0"/>'
+            ),
+        ),
+    ]
+
+    nodes_xml: List[str] = []
+    branch_y_list: List[int] = []
+    start_y = 92
+    step_y = 118
+    card_h = 102
+
+    for idx, (num, title, cat, accent, d1, d2, stack, icon_tpl) in enumerate(projects):
+        ny = start_y + idx * step_y
+        mid_y = ny + card_h // 2
+        branch_y_list.append(mid_y)
+        icon_svg = icon_tpl(116, ny + 32)
+        chips = _svg_chip_row(stack, 168, ny + 72, 956, "#E6EDF3", "#111827", "#334155")
+
+        nodes_xml.append(
+            f"""
+  <!-- Branch {num} -->
+  <line x1="56" y1="{mid_y}" x2="96" y2="{mid_y}" stroke="#064E3B" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="{mid_y}" x2="96" y2="{mid_y}" stroke="{accent}" stroke-width="2" class="flow"/>
+  <rect x="52" y="{mid_y-4}" width="8" height="8" fill="{accent}" shape-rendering="crispEdges"/>
+  <polygon points="94,{mid_y-5} 102,{mid_y} 94,{mid_y+5}" fill="{accent}"/>
+
+  <!-- Card {num} -->
+  <rect x="102" y="{ny}" width="868" height="{card_h}" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="{ny}" width="6" height="{card_h}" fill="{accent}" shape-rendering="crispEdges"/>
+  <rect x="108" y="{ny+2}" width="860" height="22" fill="#1E293B" shape-rendering="crispEdges"/>
+  <text x="118" y="{ny+17}" fill="{accent}" font-family="{SVG_FONT}" font-size="11.5" font-weight="700">NODE {num}</text>
+  <text x="174" y="{ny+17}" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="12.5" font-weight="700" letter-spacing="0.6">{title}</text>
+  <rect x="786" y="{ny+5}" width="174" height="16" fill="#0B1120" stroke="{accent}" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="873" y="{ny+17}" text-anchor="middle" fill="{accent}" font-family="{SVG_FONT}" font-size="9.5" font-weight="700">{cat}</text>
+  {icon_svg}
+  <text x="168" y="{ny+44}" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="11.8">{d1}</text>
+  <text x="168" y="{ny+61}" fill="#8B949E" font-family="{SVG_FONT}" font-size="11.5">{d2}</text>
+  {chips}
+  <rect x="946" y="{ny+42}" width="8" height="8" fill="{accent}" class="pulse d{idx+1}" shape-rendering="crispEdges"/>"""
+        )
+
+    trunk_end_y = branch_y_list[-1]
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 576" width="1000" height="576" role="img" aria-label="Featured projects tree diagram: Punjabi Conversational AI, ArenaHub, AI Resume Analyser, SmartWallet">
+  <defs>
+    <style>
+      .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+      .flow {{ stroke-dasharray: 8 10; animation: flow 1.8s linear infinite; }}
+      .trunk-flow {{ stroke-dasharray: 12 14; animation: tflow 2.4s linear infinite; }}
+      .d1 {{ animation-delay: 0s; }}
+      .d2 {{ animation-delay: 0.5s; }}
+      .d3 {{ animation-delay: 1s; }}
+      .d4 {{ animation-delay: 1.5s; }}
+      .rail-sweep {{ animation: sweep 5.5s linear infinite; }}
+      @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.4; }} }}
+      @keyframes flow {{ from {{ stroke-dashoffset: 36; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes tflow {{ from {{ stroke-dashoffset: 52; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(800px); }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .pulse, .flow, .trunk-flow, .rail-sweep {{ animation: none; }}
+      }}
+    </style>
+  </defs>
+  {_svg_frame_bg(1000, 576, "PROJECT TREE // FEATURED_REPOSITORIES (4 PUBLIC)", "#00E5A0")}
+
+  <!-- Root node -->
+  <rect x="28" y="48" width="248" height="30" fill="#0F172A" stroke="#00E5A0" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="38" y="59" width="8" height="8" fill="#00E5A0" class="pulse" shape-rendering="crispEdges"/>
+  <text x="54" y="67" fill="#00E5A0" font-family="{SVG_FONT}" font-size="11.5" font-weight="700">ROOT // tanay-cse/projects</text>
+
+  <!-- Vertical tree trunk -->
+  <line x1="56" y1="78" x2="56" y2="{trunk_end_y}" stroke="#064E3B" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="78" x2="56" y2="{trunk_end_y}" stroke="#00E5A0" stroke-width="2" class="trunk-flow"/>
+
+  {"".join(nodes_xml)}
+</svg>
+"""
+    (ASSETS_DIR / "projects-tree.svg").write_text(svg, encoding="utf-8")
+
+
+def write_missions_tree_svg() -> None:
+    """1000x382 animated Current Missions Tree Diagram (unlinked, accurately scoped)."""
+    missions = [
+        (
+            "M-01",
+            "NOCTURNUM",
+            "ONGOING RESEARCH",
+            "#00E5A0",
+            "Video-based aimbot detection using computer vision, optical flow, behavioural feature engineering &amp; anomaly detection.",
+        ),
+        (
+            "M-02",
+            "FORENPATH AI",
+            "RESEARCH &amp; PREP",
+            "#14B8A6",
+            "Multimodal forensic evidence intelligence and neuro-symbolic reasoning.",
+        ),
+        (
+            "M-03",
+            "SEMANTIC ACTION VERIFICATION FIREWALL",
+            "PROPOSED CAPSTONE",
+            "#FFB454",
+            "Effect-bound semantic authorization for AI agents, ensuring tool actions remain aligned with intended outcomes.",
+        ),
+        (
+            "M-04",
+            "VILLION",
+            "IN DEVELOPMENT",
+            "#00E5A0",
+            "Mobile-first browser game with server-authoritative gameplay, structured knowledge systems &amp; original interactive visuals.",
+        ),
+    ]
+
+    nodes_xml: List[str] = []
+    branch_y_list: List[int] = []
+    start_y = 92
+    step_y = 66
+    card_h = 54
+
+    for idx, (code, name, status, accent, desc) in enumerate(missions):
+        ny = start_y + idx * step_y
+        mid_y = ny + card_h // 2
+        branch_y_list.append(mid_y)
+        nodes_xml.append(
+            f"""
+  <!-- Mission Branch {code} -->
+  <line x1="56" y1="{mid_y}" x2="96" y2="{mid_y}" stroke="#334155" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="{mid_y}" x2="96" y2="{mid_y}" stroke="{accent}" stroke-width="2" class="flow"/>
+  <rect x="52" y="{mid_y-4}" width="8" height="8" fill="{accent}" shape-rendering="crispEdges"/>
+  <polygon points="94,{mid_y-5} 102,{mid_y} 94,{mid_y+5}" fill="{accent}"/>
+
+  <!-- Mission Node {code} -->
+  <rect x="102" y="{ny}" width="868" height="{card_h}" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="{ny}" width="6" height="{card_h}" fill="{accent}" shape-rendering="crispEdges"/>
+  <rect x="120" y="{ny+11}" width="8" height="8" fill="{accent}" class="pulse d{idx+1}" shape-rendering="crispEdges"/>
+  <text x="136" y="{ny+20}" fill="#8B949E" font-family="{SVG_FONT}" font-size="11" font-weight="700">{code}</text>
+  <text x="176" y="{ny+20}" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="12.5" font-weight="700" letter-spacing="0.5">{name}</text>
+  <rect x="786" y="{ny+8}" width="170" height="18" fill="#0B1120" stroke="{accent}" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="871" y="{ny+21}" text-anchor="middle" fill="{accent}" font-family="{SVG_FONT}" font-size="10" font-weight="700">{status}</text>
+  <text x="120" y="{ny+41}" fill="#8B949E" font-family="{SVG_FONT}" font-size="11.3">{desc}</text>"""
+        )
+
+    trunk_end_y = branch_y_list[-1]
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 382" width="1000" height="382" role="img" aria-label="Current missions tree diagram: Nocturnum, ForenPath AI, Semantic Action Verification Firewall, Villion">
+  <defs>
+    <style>
+      .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+      .flow {{ stroke-dasharray: 7 9; animation: flow 1.9s linear infinite; }}
+      .trunk-flow {{ stroke-dasharray: 10 12; animation: tflow 2.5s linear infinite; }}
+      .d1 {{ animation-delay: 0s; }}
+      .d2 {{ animation-delay: 0.6s; }}
+      .d3 {{ animation-delay: 1.2s; }}
+      .d4 {{ animation-delay: 1.8s; }}
+      .rail-sweep {{ animation: sweep 5.5s linear infinite; }}
+      @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @keyframes flow {{ from {{ stroke-dashoffset: 32; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes tflow {{ from {{ stroke-dashoffset: 44; }} to {{ stroke-dashoffset: 0; }} }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(800px); }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .pulse, .flow, .trunk-flow, .rail-sweep {{ animation: none; }}
+      }}
+    </style>
+  </defs>
+  {_svg_frame_bg(1000, 382, "MISSION TREE // ACTIVE_RESEARCH_QUEUE (UNLINKED)", "#FFB454")}
+
+  <!-- Root node -->
+  <rect x="28" y="48" width="248" height="30" fill="#0F172A" stroke="#FFB454" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="38" y="59" width="8" height="8" fill="#FFB454" class="pulse" shape-rendering="crispEdges"/>
+  <text x="54" y="67" fill="#FFB454" font-family="{SVG_FONT}" font-size="11.5" font-weight="700">ROOT // missions/queue</text>
+
+  <!-- Trunk -->
+  <line x1="56" y1="78" x2="56" y2="{trunk_end_y}" stroke="#78350F" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="78" x2="56" y2="{trunk_end_y}" stroke="#FFB454" stroke-width="2" class="trunk-flow"/>
+
+  {"".join(nodes_xml)}
+
+  <text x="28" y="362" fill="#4E5B6B" font-family="{SVG_FONT}" font-size="10.5">// Entries without public repos are unlinked. Scopes reflect active research &amp; planned work, not completed deployments.</text>
+</svg>
+"""
+    (ASSETS_DIR / "missions-tree.svg").write_text(svg, encoding="utf-8")
+
+
+def write_arsenal_crate_svg() -> None:
+    """1000x416 unified animated 16-bit tactical weapon crate."""
+    ai_ml = [
+        "Python", "NumPy", "PyTorch", "Scikit-learn", "XGBoost", "OpenCV",
+        "NLP", "Computer Vision", "Sentence Transformers", "Gemini API", "NLTK", "spaCy",
+    ]
+    swe = [
+        "Java", "Spring Boot", "Spring Security", "REST APIs",
+        "Hibernate", "JPA", "MySQL", "Flyway",
+    ]
+    app_tools = [
+        "Streamlit", "TypeScript", "Thymeleaf", "Bootstrap",
+        "Git", "GitHub", "Software Testing", "Debugging", "Technical Docs",
+    ]
+    exploring = [
+        "RAG", "AI Agents", "MLOps", "Rust Systems Engineering",
+        "Modern Full-Stack", "Reliable AI Deployment",
+    ]
+
+    ai_chips = _svg_chip_row(ai_ml, 48, 126, 482, "#00E5A0", "#0C2D2B", "#059669")
+    swe_chips = _svg_chip_row(swe, 520, 126, 952, "#E6EDF3", "#111827", "#14B8A6")
+    app_chips = _svg_chip_row(app_tools, 48, 250, 952, "#E6EDF3", "#111827", "#475569")
+    exp_chips = _svg_chip_row(exploring, 48, 344, 952, "#FFB454", "#261B0A", "#D97706")
+
+    # Hazard stripe pattern along the R&D bay divider
+    stripes = "".join(
+        f'<polygon points="{x},308 {x+12},308 {x+4},318 {x-8},318" fill="#78350F" opacity="0.65"/>'
+        for x in range(36, 972, 24)
+    )
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 416" width="1000" height="416" role="img" aria-label="Unified Engineering Arsenal formatted as a futuristic tactical weapon crate">
+  <defs>
+    <clipPath id="crate-clip">
+      <rect x="28" y="88" width="944" height="304"/>
+    </clipPath>
+    <style>
+      .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+      .clasp {{ animation: clasp 3s ease-in-out infinite; }}
+      .scanline {{ animation: scan 5s linear infinite; }}
+      .rail-sweep {{ animation: sweep 5.5s linear infinite; }}
+      .bar1 {{ animation: bar 3.2s ease-in-out infinite; }}
+      .bar2 {{ animation: bar 2.6s ease-in-out infinite 0.5s; }}
+      .bar3 {{ animation: bar 3.8s ease-in-out infinite 1s; }}
+      @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.4; }} }}
+      @keyframes clasp {{ 0%, 100% {{ fill: #00E5A0; }} 50% {{ fill: #14B8A6; }} }}
+      @keyframes scan {{ 0% {{ transform: translateY(0px); opacity: 0.16; }} 50% {{ opacity: 0.30; }} 100% {{ transform: translateY(300px); opacity: 0.10; }} }}
+      @keyframes sweep {{ 0% {{ transform: translateX(0px); }} 100% {{ transform: translateX(800px); }} }}
+      @keyframes bar {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
+      @media (prefers-reduced-motion: reduce) {{
+        .pulse, .clasp, .scanline, .rail-sweep, .bar1, .bar2, .bar3 {{ animation: none; }}
+      }}
+    </style>
+  </defs>
+  {_svg_frame_bg(1000, 416, "SUPPLY CRATE // ENGINEERING_ARSENAL [MARK IV]", "#00E5A0")}
+
+  <!-- Heavy Crate Lid & Handle Bar -->
+  <rect x="28" y="52" width="944" height="36" fill="#1E293B" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+  <!-- Reinforced bolts on lid -->
+  <rect x="40" y="62" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="40" y="72" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="954" y="62" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="954" y="72" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <!-- Center handle (clear of text labels) -->
+  <rect x="444" y="60" width="112" height="10" fill="#0B1120" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="458" y="64" width="84" height="2" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <!-- Glowing Locking Clasps -->
+  <rect x="330" y="74" width="40" height="18" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="338" y="80" width="24" height="6" fill="#00E5A0" class="clasp" shape-rendering="crispEdges"/>
+  <rect x="630" y="74" width="40" height="18" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="638" y="80" width="24" height="6" fill="#00E5A0" class="clasp" shape-rendering="crispEdges"/>
+  <!-- Lid labels -->
+  <text x="64" y="74" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="11.5" font-weight="700" letter-spacing="1">ARMORY_UNIT // VERIFIED LOADOUT</text>
+  <text x="808" y="74" fill="#00E5A0" font-family="{SVG_FONT}" font-size="10.5" font-weight="700">STATUS: UNLOCKED</text>
+
+  <!-- Main Crate Interior -->
+  <rect x="28" y="88" width="944" height="304" fill="#0B1120" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Subtle animated scanline inside crate -->
+  <g clip-path="url(#crate-clip)">
+    <rect x="28" y="88" width="944" height="3" fill="#00E5A0" class="scanline"/>
+  </g>
+
+  <!-- Reinforced Inner Corner Rivets -->
+  <rect x="34" y="94" width="10" height="3" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="34" y="94" width="3" height="10" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="956" y="94" width="10" height="3" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="963" y="94" width="3" height="10" fill="#00E5A0" shape-rendering="crispEdges"/>
+
+  <!-- SLOT A: AI & ML -->
+  <rect x="38" y="100" width="454" height="114" fill="#0F172A" stroke="#059669" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="38" y="100" width="454" height="20" fill="#064E3B" shape-rendering="crispEdges"/>
+  <text x="48" y="114" fill="#00E5A0" font-family="{SVG_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT A // AI &amp; MACHINE LEARNING</text>
+  <rect x="444" y="106" width="10" height="8" fill="#00E5A0" class="bar1" shape-rendering="crispEdges"/>
+  <rect x="458" y="106" width="10" height="8" fill="#00E5A0" class="bar2" shape-rendering="crispEdges"/>
+  <rect x="472" y="106" width="10" height="8" fill="#14B8A6" class="bar3" shape-rendering="crispEdges"/>
+  {ai_chips}
+
+  <!-- SLOT B: SOFTWARE ENGINEERING -->
+  <rect x="508" y="100" width="454" height="114" fill="#0F172A" stroke="#0F766E" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="508" y="100" width="454" height="20" fill="#134E4A" shape-rendering="crispEdges"/>
+  <text x="520" y="114" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT B // SOFTWARE ENGINEERING</text>
+  <rect x="914" y="106" width="10" height="8" fill="#14B8A6" class="bar2" shape-rendering="crispEdges"/>
+  <rect x="928" y="106" width="10" height="8" fill="#00E5A0" class="bar3" shape-rendering="crispEdges"/>
+  <rect x="942" y="106" width="10" height="8" fill="#14B8A6" class="bar1" shape-rendering="crispEdges"/>
+  {swe_chips}
+
+  <!-- SLOT C: APP DEV & ENGINEERING TOOLS -->
+  <rect x="38" y="224" width="924" height="76" fill="#0F172A" stroke="#334155" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="38" y="224" width="924" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+  <text x="48" y="238" fill="#E6EDF3" font-family="{SVG_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT C // APPLICATION DEVELOPMENT &amp; ENGINEERING TOOLS</text>
+  <text x="950" y="238" text-anchor="end" fill="#8B949E" font-family="{SVG_FONT}" font-size="9.5" font-weight="700">DEMONSTRATED</text>
+  {app_chips}
+
+  <!-- Hazard divider strip -->
+  <g clip-path="url(#crate-clip)">
+    <rect x="28" y="308" width="944" height="10" fill="#1E293B"/>
+    {stripes}
+  </g>
+
+  <!-- R&D COMPARTMENT: CURRENTLY EXPLORING -->
+  <rect x="38" y="320" width="924" height="62" fill="#14110B" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 3" shape-rendering="crispEdges"/>
+  <rect x="38" y="320" width="924" height="19" fill="#451A03" shape-rendering="crispEdges"/>
+  <rect x="48" y="326" width="7" height="7" fill="#FFB454" class="pulse" shape-rendering="crispEdges"/>
+  <text x="62" y="333" fill="#FFB454" font-family="{SVG_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">R&amp;D BAY // CURRENTLY EXPLORING (LEARNING INTERESTS)</text>
+  <text x="950" y="333" text-anchor="end" fill="#FFB454" font-family="{SVG_FONT}" font-size="9.5" font-weight="700">ACTIVE UPGRADE</text>
+  {exp_chips}
+
+  <!-- Bottom Crate Corner Brackets -->
+  <rect x="34" y="383" width="10" height="3" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="956" y="383" width="10" height="3" fill="#FFB454" shape-rendering="crispEdges"/>
+</svg>
+"""
+    (ASSETS_DIR / "arsenal-crate.svg").write_text(svg, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
 # Main Entrypoint
 # ---------------------------------------------------------------------------
 def main() -> None:
@@ -1022,6 +1604,13 @@ def main() -> None:
     print("Generating footer bar (900x90, 32 frames @ 180ms = 5.76s)...")
     footer_frames = build_footer_frames(32)
     save_gif(footer_frames, ASSETS_DIR / "footer-animation.gif", duration_ms=180)
+
+    print("Generating unified animated SVG modules...")
+    write_terminal_typing_svg()
+    write_philosophy_diagram_svg()
+    write_projects_tree_svg()
+    write_missions_tree_svg()
+    write_arsenal_crate_svg()
 
     print("Generating static fallback contribution SVGs...")
     write_activity_fallback_svgs()

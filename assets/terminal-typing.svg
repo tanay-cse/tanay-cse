@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 74" width="1000" height="74" role="img" aria-label="Animated terminal readout for Tanay Bewtra, AI Engineer on Guard">
+  <defs>
+    <style>
+      .cursor { animation: blink 1s steps(1, end) infinite; }
+      .line1 { animation: show1 12s steps(1, end) infinite; }
+      .line2 { animation: show2 12s steps(1, end) infinite; }
+      .line3 { animation: show3 12s steps(1, end) infinite; }
+      .scan { animation: sweep 4.5s linear infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes show1 { 0%, 33% { opacity: 1; } 33.1%, 100% { opacity: 0; } }
+      @keyframes show2 { 0%, 33% { opacity: 0; } 33.1%, 66% { opacity: 1; } 66.1%, 100% { opacity: 0; } }
+      @keyframes show3 { 0%, 66% { opacity: 0; } 66.1%, 100% { opacity: 1; } }
+      @keyframes sweep { 0% { transform: translateX(0px); } 100% { transform: translateX(840px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .line1, .line2, .line3, .scan { animation: none; }
+        .line2, .line3 { opacity: 0; }
+        .line1 { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1000" height="74" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="984" height="58" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <line x1="10" y1="9" x2="990" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="150" y2="9" stroke="#00E5A0" stroke-width="2" class="scan"/>
+  <path d="M 8 18 V 8 H 18 M 982 8 H 992 V 18 M 8 56 V 66 H 18 M 982 66 H 992 V 56" fill="none" stroke="#00E5A0" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <rect x="24" y="29" width="10" height="16" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <text x="44" y="42" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700">&gt;</text>
+
+  <g class="line1">
+    <text x="62" y="42" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" letter-spacing="0.6">INITIALIZING STATION 01 // TANAY BEWTRA — AI ENGINEER ON GUARD</text>
+    <rect x="606" y="29" width="10" height="16" fill="#00E5A0" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+  <g class="line2">
+    <text x="62" y="42" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" letter-spacing="0.6">FOCUS: ARTIFICIAL INTELLIGENCE · APPLIED ML · SOFTWARE ENGINEERING</text>
+    <rect x="668" y="29" width="10" height="16" fill="#14B8A6" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+  <g class="line3">
+    <text x="62" y="42" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" letter-spacing="0.6">STATUS: B.E. CSE @ THAPAR (CLASS OF 2028) // OPEN TO INTERNSHIPS</text>
+    <rect x="660" y="29" width="10" height="16" fill="#FFB454" class="cursor" shape-rendering="crispEdges"/>
+  </g>
+
+  <rect x="862" y="25" width="114" height="24" fill="#0F172A" stroke="#00E5A0" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="919" y="41" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">SYS: ACTIVE</text>
+</svg>

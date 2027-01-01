@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 218" width="1000" height="218" role="img" aria-label="Engineering philosophy: Understand, Experiment, Validate, Engineer">
+  <defs>
+    <style>
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      .flow { stroke-dasharray: 8 10; animation: flow 1.8s linear infinite; }
+      .node-glow { animation: nglow 4s ease-in-out infinite; }
+      .d1 { animation-delay: 0s; }
+      .d2 { animation-delay: 1s; }
+      .d3 { animation-delay: 2s; }
+      .d4 { animation-delay: 3s; }
+      .rail-sweep { animation: sweep 5s linear infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      @keyframes flow { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+      @keyframes nglow { 0%, 100% { stroke: #334155; } 25% { stroke: #00E5A0; } 50% { stroke: #14B8A6; } }
+      @keyframes sweep { 0% { transform: translateX(0px); } 100% { transform: translateX(800px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .flow, .node-glow, .rail-sweep { animation: none; }
+      }
+    </style>
+  </defs>
+  
+  <rect x="0" y="0" width="1000" height="218" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="984" height="202" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="10" y="10" width="980" height="28" fill="#1E293B" shape-rendering="crispEdges"/>
+  <line x1="10" y1="38" x2="990" y2="38" stroke="#334155" stroke-width="1"/>
+  <rect x="20" y="20" width="8" height="8" fill="#00E5A0" class="pulse" shape-rendering="crispEdges"/>
+  <rect x="33" y="20" width="8" height="8" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="46" y="20" width="8" height="8" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <text x="64" y="28" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.4">STATION PROTOCOL // ENGINEERING PHILOSOPHY</text>
+  <line x1="10" y1="9" x2="990" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="180" y2="9" stroke="#00E5A0" stroke-width="2" class="rail-sweep"/>
+  <path d="M 8 20 V 8 H 20 M 980 8 H 992 V 20 M 8 198 V 210 H 20 M 980 210 H 992 V 198" fill="none" stroke="#00E5A0" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Statement -->
+  <text x="28" y="64" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">I build intelligent software by combining machine learning research, reliable engineering and curiosity</text>
+  <text x="28" y="82" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5">about how systems work — understanding fundamentals, experimenting systematically and building for constraints.</text>
+
+  <!-- Connecting circuit rails -->
+  <line x1="214" y1="145" x2="270" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="214" y1="145" x2="270" y2="145" stroke="#00E5A0" stroke-width="2" class="flow"/>
+  <polygon points="268,139 278,145 268,151" fill="#00E5A0"/>
+
+  <line x1="464" y1="145" x2="520" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="464" y1="145" x2="520" y2="145" stroke="#14B8A6" stroke-width="2" class="flow"/>
+  <polygon points="518,139 528,145 518,151" fill="#14B8A6"/>
+
+  <line x1="714" y1="145" x2="770" y2="145" stroke="#064E3B" stroke-width="6" shape-rendering="crispEdges"/>
+  <line x1="714" y1="145" x2="770" y2="145" stroke="#FFB454" stroke-width="2" class="flow"/>
+  <polygon points="768,139 778,145 768,151" fill="#FFB454"/>
+
+  <!-- Node 01: UNDERSTAND -->
+  <g>
+    <rect x="28" y="106" width="186" height="78" fill="#0F172A" stroke="#00E5A0" stroke-width="2" class="node-glow d1" shape-rendering="crispEdges"/>
+    <rect x="30" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="38" y="114" width="8" height="8" fill="#00E5A0" class="pulse d1" shape-rendering="crispEdges"/>
+    <text x="54" y="122" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">STAGE 01</text>
+    <text x="121" y="151" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" letter-spacing="1">UNDERSTAND</text>
+    <text x="121" y="170" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">first principles</text>
+  </g>
+
+  <!-- Node 02: EXPERIMENT -->
+  <g>
+    <rect x="278" y="106" width="186" height="78" fill="#0F172A" stroke="#14B8A6" stroke-width="2" class="node-glow d2" shape-rendering="crispEdges"/>
+    <rect x="280" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="288" y="114" width="8" height="8" fill="#14B8A6" class="pulse d2" shape-rendering="crispEdges"/>
+    <text x="304" y="122" fill="#14B8A6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">STAGE 02</text>
+    <text x="371" y="151" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" letter-spacing="1">EXPERIMENT</text>
+    <text x="371" y="170" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">controlled runs</text>
+  </g>
+
+  <!-- Node 03: VALIDATE -->
+  <g>
+    <rect x="528" y="106" width="186" height="78" fill="#0F172A" stroke="#FFB454" stroke-width="2" class="node-glow d3" shape-rendering="crispEdges"/>
+    <rect x="530" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="538" y="114" width="8" height="8" fill="#FFB454" class="pulse d3" shape-rendering="crispEdges"/>
+    <text x="554" y="122" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">STAGE 03</text>
+    <text x="621" y="151" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" letter-spacing="1">VALIDATE</text>
+    <text x="621" y="170" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">sealed testing</text>
+  </g>
+
+  <!-- Node 04: ENGINEER -->
+  <g>
+    <rect x="778" y="106" width="186" height="78" fill="#0F172A" stroke="#00E5A0" stroke-width="2" class="node-glow d4" shape-rendering="crispEdges"/>
+    <rect x="780" y="108" width="182" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+    <rect x="788" y="114" width="8" height="8" fill="#00E5A0" class="pulse d4" shape-rendering="crispEdges"/>
+    <text x="804" y="122" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">STAGE 04</text>
+    <text x="871" y="151" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" letter-spacing="1">ENGINEER</text>
+    <text x="871" y="170" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">reliable systems</text>
+  </g>
+</svg>

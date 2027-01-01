@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 382" width="1000" height="382" role="img" aria-label="Current missions tree diagram: Nocturnum, ForenPath AI, Semantic Action Verification Firewall, Villion">
+  <defs>
+    <style>
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .flow { stroke-dasharray: 7 9; animation: flow 1.9s linear infinite; }
+      .trunk-flow { stroke-dasharray: 10 12; animation: tflow 2.5s linear infinite; }
+      .d1 { animation-delay: 0s; }
+      .d2 { animation-delay: 0.6s; }
+      .d3 { animation-delay: 1.2s; }
+      .d4 { animation-delay: 1.8s; }
+      .rail-sweep { animation: sweep 5.5s linear infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes flow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+      @keyframes tflow { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+      @keyframes sweep { 0% { transform: translateX(0px); } 100% { transform: translateX(800px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .flow, .trunk-flow, .rail-sweep { animation: none; }
+      }
+    </style>
+  </defs>
+  
+  <rect x="0" y="0" width="1000" height="382" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="984" height="366" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="10" y="10" width="980" height="28" fill="#1E293B" shape-rendering="crispEdges"/>
+  <line x1="10" y1="38" x2="990" y2="38" stroke="#334155" stroke-width="1"/>
+  <rect x="20" y="20" width="8" height="8" fill="#FFB454" class="pulse" shape-rendering="crispEdges"/>
+  <rect x="33" y="20" width="8" height="8" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="46" y="20" width="8" height="8" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <text x="64" y="28" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.4">MISSION TREE // ACTIVE_RESEARCH_QUEUE (UNLINKED)</text>
+  <line x1="10" y1="9" x2="990" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="180" y2="9" stroke="#FFB454" stroke-width="2" class="rail-sweep"/>
+  <path d="M 8 20 V 8 H 20 M 980 8 H 992 V 20 M 8 362 V 374 H 20 M 980 374 H 992 V 362" fill="none" stroke="#FFB454" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Root node -->
+  <rect x="28" y="48" width="248" height="30" fill="#0F172A" stroke="#FFB454" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="38" y="59" width="8" height="8" fill="#FFB454" class="pulse" shape-rendering="crispEdges"/>
+  <text x="54" y="67" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700">ROOT // missions/queue</text>
+
+  <!-- Trunk -->
+  <line x1="56" y1="78" x2="56" y2="317" stroke="#78350F" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="78" x2="56" y2="317" stroke="#FFB454" stroke-width="2" class="trunk-flow"/>
+
+  
+  <!-- Mission Branch M-01 -->
+  <line x1="56" y1="119" x2="96" y2="119" stroke="#334155" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="119" x2="96" y2="119" stroke="#00E5A0" stroke-width="2" class="flow"/>
+  <rect x="52" y="115" width="8" height="8" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <polygon points="94,114 102,119 94,124" fill="#00E5A0"/>
+
+  <!-- Mission Node M-01 -->
+  <rect x="102" y="92" width="868" height="54" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="92" width="6" height="54" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="120" y="103" width="8" height="8" fill="#00E5A0" class="pulse d1" shape-rendering="crispEdges"/>
+  <text x="136" y="112" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">M-01</text>
+  <text x="176" y="112" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.5">NOCTURNUM</text>
+  <rect x="786" y="100" width="170" height="18" fill="#0B1120" stroke="#00E5A0" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="871" y="113" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">ONGOING RESEARCH</text>
+  <text x="120" y="133" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.3">Video-based aimbot detection using computer vision, optical flow, behavioural feature engineering &amp; anomaly detection.</text>
+  <!-- Mission Branch M-02 -->
+  <line x1="56" y1="185" x2="96" y2="185" stroke="#334155" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="185" x2="96" y2="185" stroke="#14B8A6" stroke-width="2" class="flow"/>
+  <rect x="52" y="181" width="8" height="8" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <polygon points="94,180 102,185 94,190" fill="#14B8A6"/>
+
+  <!-- Mission Node M-02 -->
+  <rect x="102" y="158" width="868" height="54" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="158" width="6" height="54" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <rect x="120" y="169" width="8" height="8" fill="#14B8A6" class="pulse d2" shape-rendering="crispEdges"/>
+  <text x="136" y="178" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">M-02</text>
+  <text x="176" y="178" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.5">FORENPATH AI</text>
+  <rect x="786" y="166" width="170" height="18" fill="#0B1120" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="871" y="179" text-anchor="middle" fill="#14B8A6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">RESEARCH &amp; PREP</text>
+  <text x="120" y="199" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.3">Multimodal forensic evidence intelligence and neuro-symbolic reasoning.</text>
+  <!-- Mission Branch M-03 -->
+  <line x1="56" y1="251" x2="96" y2="251" stroke="#334155" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="251" x2="96" y2="251" stroke="#FFB454" stroke-width="2" class="flow"/>
+  <rect x="52" y="247" width="8" height="8" fill="#FFB454" shape-rendering="crispEdges"/>
+  <polygon points="94,246 102,251 94,256" fill="#FFB454"/>
+
+  <!-- Mission Node M-03 -->
+  <rect x="102" y="224" width="868" height="54" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="224" width="6" height="54" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="120" y="235" width="8" height="8" fill="#FFB454" class="pulse d3" shape-rendering="crispEdges"/>
+  <text x="136" y="244" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">M-03</text>
+  <text x="176" y="244" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.5">SEMANTIC ACTION VERIFICATION FIREWALL</text>
+  <rect x="786" y="232" width="170" height="18" fill="#0B1120" stroke="#FFB454" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="871" y="245" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">PROPOSED CAPSTONE</text>
+  <text x="120" y="265" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.3">Effect-bound semantic authorization for AI agents, ensuring tool actions remain aligned with intended outcomes.</text>
+  <!-- Mission Branch M-04 -->
+  <line x1="56" y1="317" x2="96" y2="317" stroke="#334155" stroke-width="5" shape-rendering="crispEdges"/>
+  <line x1="56" y1="317" x2="96" y2="317" stroke="#00E5A0" stroke-width="2" class="flow"/>
+  <rect x="52" y="313" width="8" height="8" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <polygon points="94,312 102,317 94,322" fill="#00E5A0"/>
+
+  <!-- Mission Node M-04 -->
+  <rect x="102" y="290" width="868" height="54" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="102" y="290" width="6" height="54" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="120" y="301" width="8" height="8" fill="#00E5A0" class="pulse d4" shape-rendering="crispEdges"/>
+  <text x="136" y="310" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">M-04</text>
+  <text x="176" y="310" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.5">VILLION</text>
+  <rect x="786" y="298" width="170" height="18" fill="#0B1120" stroke="#00E5A0" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="871" y="311" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700">IN DEVELOPMENT</text>
+  <text x="120" y="331" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.3">Mobile-first browser game with server-authoritative gameplay, structured knowledge systems &amp; original interactive visuals.</text>
+
+  <text x="28" y="362" fill="#4E5B6B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">// Entries without public repos are unlinked. Scopes reflect active research &amp; planned work, not completed deployments.</text>
+</svg>

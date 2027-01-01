@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 416" width="1000" height="416" role="img" aria-label="Unified Engineering Arsenal formatted as a futuristic tactical weapon crate">
+  <defs>
+    <clipPath id="crate-clip">
+      <rect x="28" y="88" width="944" height="304"/>
+    </clipPath>
+    <style>
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .clasp { animation: clasp 3s ease-in-out infinite; }
+      .scanline { animation: scan 5s linear infinite; }
+      .rail-sweep { animation: sweep 5.5s linear infinite; }
+      .bar1 { animation: bar 3.2s ease-in-out infinite; }
+      .bar2 { animation: bar 2.6s ease-in-out infinite 0.5s; }
+      .bar3 { animation: bar 3.8s ease-in-out infinite 1s; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      @keyframes clasp { 0%, 100% { fill: #00E5A0; } 50% { fill: #14B8A6; } }
+      @keyframes scan { 0% { transform: translateY(0px); opacity: 0.16; } 50% { opacity: 0.30; } 100% { transform: translateY(300px); opacity: 0.10; } }
+      @keyframes sweep { 0% { transform: translateX(0px); } 100% { transform: translateX(800px); } }
+      @keyframes bar { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .clasp, .scanline, .rail-sweep, .bar1, .bar2, .bar3 { animation: none; }
+      }
+    </style>
+  </defs>
+  
+  <rect x="0" y="0" width="1000" height="416" fill="#0B1120" shape-rendering="crispEdges"/>
+  <rect x="8" y="8" width="984" height="400" fill="#111827" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="10" y="10" width="980" height="28" fill="#1E293B" shape-rendering="crispEdges"/>
+  <line x1="10" y1="38" x2="990" y2="38" stroke="#334155" stroke-width="1"/>
+  <rect x="20" y="20" width="8" height="8" fill="#00E5A0" class="pulse" shape-rendering="crispEdges"/>
+  <rect x="33" y="20" width="8" height="8" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="46" y="20" width="8" height="8" fill="#14B8A6" shape-rendering="crispEdges"/>
+  <text x="64" y="28" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.4">SUPPLY CRATE // ENGINEERING_ARSENAL [MARK IV]</text>
+  <line x1="10" y1="9" x2="990" y2="9" stroke="#064E3B" stroke-width="2"/>
+  <line x1="10" y1="9" x2="180" y2="9" stroke="#00E5A0" stroke-width="2" class="rail-sweep"/>
+  <path d="M 8 20 V 8 H 20 M 980 8 H 992 V 20 M 8 396 V 408 H 20 M 980 408 H 992 V 396" fill="none" stroke="#00E5A0" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Heavy Crate Lid & Handle Bar -->
+  <rect x="28" y="52" width="944" height="36" fill="#1E293B" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+  <!-- Reinforced bolts on lid -->
+  <rect x="40" y="62" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="40" y="72" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="954" y="62" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <rect x="954" y="72" width="6" height="6" fill="#475569" shape-rendering="crispEdges"/>
+  <!-- Center handle (clear of text labels) -->
+  <rect x="444" y="60" width="112" height="10" fill="#0B1120" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="458" y="64" width="84" height="2" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <!-- Glowing Locking Clasps -->
+  <rect x="330" y="74" width="40" height="18" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="338" y="80" width="24" height="6" fill="#00E5A0" class="clasp" shape-rendering="crispEdges"/>
+  <rect x="630" y="74" width="40" height="18" fill="#0F172A" stroke="#334155" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="638" y="80" width="24" height="6" fill="#00E5A0" class="clasp" shape-rendering="crispEdges"/>
+  <!-- Lid labels -->
+  <text x="64" y="74" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1">ARMORY_UNIT // VERIFIED LOADOUT</text>
+  <text x="808" y="74" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">STATUS: UNLOCKED</text>
+
+  <!-- Main Crate Interior -->
+  <rect x="28" y="88" width="944" height="304" fill="#0B1120" stroke="#475569" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Subtle animated scanline inside crate -->
+  <g clip-path="url(#crate-clip)">
+    <rect x="28" y="88" width="944" height="3" fill="#00E5A0" class="scanline"/>
+  </g>
+
+  <!-- Reinforced Inner Corner Rivets -->
+  <rect x="34" y="94" width="10" height="3" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="34" y="94" width="3" height="10" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="956" y="94" width="10" height="3" fill="#00E5A0" shape-rendering="crispEdges"/>
+  <rect x="963" y="94" width="3" height="10" fill="#00E5A0" shape-rendering="crispEdges"/>
+
+  <!-- SLOT A: AI & ML -->
+  <rect x="38" y="100" width="454" height="114" fill="#0F172A" stroke="#059669" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="38" y="100" width="454" height="20" fill="#064E3B" shape-rendering="crispEdges"/>
+  <text x="48" y="114" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT A // AI &amp; MACHINE LEARNING</text>
+  <rect x="444" y="106" width="10" height="8" fill="#00E5A0" class="bar1" shape-rendering="crispEdges"/>
+  <rect x="458" y="106" width="10" height="8" fill="#00E5A0" class="bar2" shape-rendering="crispEdges"/>
+  <rect x="472" y="106" width="10" height="8" fill="#14B8A6" class="bar3" shape-rendering="crispEdges"/>
+  <rect x="48" y="126" width="61" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="78.5" y="141" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Python</text>
+  <rect x="116" y="126" width="54" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="143.0" y="141" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">NumPy</text>
+  <rect x="177" y="126" width="68" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="211.0" y="141" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">PyTorch</text>
+  <rect x="252" y="126" width="103" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="303.5" y="141" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Scikit-learn</text>
+  <rect x="362" y="126" width="68" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="396.0" y="141" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">XGBoost</text>
+  <rect x="48" y="155" width="61" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="78.5" y="170" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">OpenCV</text>
+  <rect x="116" y="155" width="39" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="135.5" y="170" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">NLP</text>
+  <rect x="162" y="155" width="124" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="224.0" y="170" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Computer Vision</text>
+  <rect x="293" y="155" width="167" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="376.5" y="170" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Sentence Transformers</text>
+  <rect x="48" y="184" width="89" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="92.5" y="199" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Gemini API</text>
+  <rect x="144" y="184" width="46" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="167.0" y="199" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">NLTK</text>
+  <rect x="197" y="184" width="54" height="22" fill="#0C2D2B" stroke="#059669" stroke-width="1" shape-rendering="crispEdges"/><text x="224.0" y="199" text-anchor="middle" fill="#00E5A0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">spaCy</text>
+
+  <!-- SLOT B: SOFTWARE ENGINEERING -->
+  <rect x="508" y="100" width="454" height="114" fill="#0F172A" stroke="#0F766E" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="508" y="100" width="454" height="20" fill="#134E4A" shape-rendering="crispEdges"/>
+  <text x="520" y="114" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT B // SOFTWARE ENGINEERING</text>
+  <rect x="914" y="106" width="10" height="8" fill="#14B8A6" class="bar2" shape-rendering="crispEdges"/>
+  <rect x="928" y="106" width="10" height="8" fill="#00E5A0" class="bar3" shape-rendering="crispEdges"/>
+  <rect x="942" y="106" width="10" height="8" fill="#14B8A6" class="bar1" shape-rendering="crispEdges"/>
+  <rect x="520" y="126" width="46" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="543.0" y="141" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Java</text>
+  <rect x="573" y="126" width="96" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="621.0" y="141" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Spring Boot</text>
+  <rect x="676" y="126" width="124" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="738.0" y="141" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Spring Security</text>
+  <rect x="807" y="126" width="82" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="848.0" y="141" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">REST APIs</text>
+  <rect x="520" y="155" width="82" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="561.0" y="170" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Hibernate</text>
+  <rect x="609" y="155" width="39" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="628.5" y="170" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">JPA</text>
+  <rect x="655" y="155" width="54" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="682.0" y="170" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">MySQL</text>
+  <rect x="716" y="155" width="61" height="22" fill="#111827" stroke="#14B8A6" stroke-width="1" shape-rendering="crispEdges"/><text x="746.5" y="170" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Flyway</text>
+
+  <!-- SLOT C: APP DEV & ENGINEERING TOOLS -->
+  <rect x="38" y="224" width="924" height="76" fill="#0F172A" stroke="#334155" stroke-width="1.5" shape-rendering="crispEdges"/>
+  <rect x="38" y="224" width="924" height="20" fill="#1E293B" shape-rendering="crispEdges"/>
+  <text x="48" y="238" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">SLOT C // APPLICATION DEVELOPMENT &amp; ENGINEERING TOOLS</text>
+  <text x="950" y="238" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700">DEMONSTRATED</text>
+  <rect x="48" y="250" width="82" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="89.0" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Streamlit</text>
+  <rect x="137" y="250" width="89" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="181.5" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">TypeScript</text>
+  <rect x="233" y="250" width="82" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="274.0" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Thymeleaf</text>
+  <rect x="322" y="250" width="82" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="363.0" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Bootstrap</text>
+  <rect x="411" y="250" width="39" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="430.5" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Git</text>
+  <rect x="457" y="250" width="61" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="487.5" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">GitHub</text>
+  <rect x="525" y="250" width="132" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="591.0" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Software Testing</text>
+  <rect x="664" y="250" width="82" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="705.0" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Debugging</text>
+  <rect x="753" y="250" width="117" height="22" fill="#111827" stroke="#475569" stroke-width="1" shape-rendering="crispEdges"/><text x="811.5" y="265" text-anchor="middle" fill="#E6EDF3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Technical Docs</text>
+
+  <!-- Hazard divider strip -->
+  <g clip-path="url(#crate-clip)">
+    <rect x="28" y="308" width="944" height="10" fill="#1E293B"/>
+    <polygon points="36,308 48,308 40,318 28,318" fill="#78350F" opacity="0.65"/><polygon points="60,308 72,308 64,318 52,318" fill="#78350F" opacity="0.65"/><polygon points="84,308 96,308 88,318 76,318" fill="#78350F" opacity="0.65"/><polygon points="108,308 120,308 112,318 100,318" fill="#78350F" opacity="0.65"/><polygon points="132,308 144,308 136,318 124,318" fill="#78350F" opacity="0.65"/><polygon points="156,308 168,308 160,318 148,318" fill="#78350F" opacity="0.65"/><polygon points="180,308 192,308 184,318 172,318" fill="#78350F" opacity="0.65"/><polygon points="204,308 216,308 208,318 196,318" fill="#78350F" opacity="0.65"/><polygon points="228,308 240,308 232,318 220,318" fill="#78350F" opacity="0.65"/><polygon points="252,308 264,308 256,318 244,318" fill="#78350F" opacity="0.65"/><polygon points="276,308 288,308 280,318 268,318" fill="#78350F" opacity="0.65"/><polygon points="300,308 312,308 304,318 292,318" fill="#78350F" opacity="0.65"/><polygon points="324,308 336,308 328,318 316,318" fill="#78350F" opacity="0.65"/><polygon points="348,308 360,308 352,318 340,318" fill="#78350F" opacity="0.65"/><polygon points="372,308 384,308 376,318 364,318" fill="#78350F" opacity="0.65"/><polygon points="396,308 408,308 400,318 388,318" fill="#78350F" opacity="0.65"/><polygon points="420,308 432,308 424,318 412,318" fill="#78350F" opacity="0.65"/><polygon points="444,308 456,308 448,318 436,318" fill="#78350F" opacity="0.65"/><polygon points="468,308 480,308 472,318 460,318" fill="#78350F" opacity="0.65"/><polygon points="492,308 504,308 496,318 484,318" fill="#78350F" opacity="0.65"/><polygon points="516,308 528,308 520,318 508,318" fill="#78350F" opacity="0.65"/><polygon points="540,308 552,308 544,318 532,318" fill="#78350F" opacity="0.65"/><polygon points="564,308 576,308 568,318 556,318" fill="#78350F" opacity="0.65"/><polygon points="588,308 600,308 592,318 580,318" fill="#78350F" opacity="0.65"/><polygon points="612,308 624,308 616,318 604,318" fill="#78350F" opacity="0.65"/><polygon points="636,308 648,308 640,318 628,318" fill="#78350F" opacity="0.65"/><polygon points="660,308 672,308 664,318 652,318" fill="#78350F" opacity="0.65"/><polygon points="684,308 696,308 688,318 676,318" fill="#78350F" opacity="0.65"/><polygon points="708,308 720,308 712,318 700,318" fill="#78350F" opacity="0.65"/><polygon points="732,308 744,308 736,318 724,318" fill="#78350F" opacity="0.65"/><polygon points="756,308 768,308 760,318 748,318" fill="#78350F" opacity="0.65"/><polygon points="780,308 792,308 784,318 772,318" fill="#78350F" opacity="0.65"/><polygon points="804,308 816,308 808,318 796,318" fill="#78350F" opacity="0.65"/><polygon points="828,308 840,308 832,318 820,318" fill="#78350F" opacity="0.65"/><polygon points="852,308 864,308 856,318 844,318" fill="#78350F" opacity="0.65"/><polygon points="876,308 888,308 880,318 868,318" fill="#78350F" opacity="0.65"/><polygon points="900,308 912,308 904,318 892,318" fill="#78350F" opacity="0.65"/><polygon points="924,308 936,308 928,318 916,318" fill="#78350F" opacity="0.65"/><polygon points="948,308 960,308 952,318 940,318" fill="#78350F" opacity="0.65"/>
+  </g>
+
+  <!-- R&D COMPARTMENT: CURRENTLY EXPLORING -->
+  <rect x="38" y="320" width="924" height="62" fill="#14110B" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 3" shape-rendering="crispEdges"/>
+  <rect x="38" y="320" width="924" height="19" fill="#451A03" shape-rendering="crispEdges"/>
+  <rect x="48" y="326" width="7" height="7" fill="#FFB454" class="pulse" shape-rendering="crispEdges"/>
+  <text x="62" y="333" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">R&amp;D BAY // CURRENTLY EXPLORING (LEARNING INTERESTS)</text>
+  <text x="950" y="333" text-anchor="end" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700">ACTIVE UPGRADE</text>
+  <rect x="48" y="344" width="39" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="67.5" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">RAG</text>
+  <rect x="94" y="344" width="82" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="135.0" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">AI Agents</text>
+  <rect x="183" y="344" width="54" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="210.0" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">MLOps</text>
+  <rect x="244" y="344" width="188" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="338.0" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Rust Systems Engineering</text>
+  <rect x="439" y="344" width="139" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="508.5" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Modern Full-Stack</text>
+  <rect x="585" y="344" width="174" height="22" fill="#261B0A" stroke="#D97706" stroke-width="1" shape-rendering="crispEdges"/><text x="672.0" y="359" text-anchor="middle" fill="#FFB454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">Reliable AI Deployment</text>
+
+  <!-- Bottom Crate Corner Brackets -->
+  <rect x="34" y="383" width="10" height="3" fill="#FFB454" shape-rendering="crispEdges"/>
+  <rect x="956" y="383" width="10" height="3" fill="#FFB454" shape-rendering="crispEdges"/>
+</svg>
